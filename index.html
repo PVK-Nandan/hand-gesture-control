@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirControl AI — Hand Gesture Laptop Control</title>
+<meta name="description" content="Control your laptop with your hands. Elastic strings, virtual mouse, presentation swipes, volume pinch and air drawing — real-time MediaPipe hand tracking in the browser. No mouse. No touch.">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">🤚 REAL-TIME COMPUTER VISION · NO MOUSE · NO TOUCH</div>
+  <h1>AIR<span>CONTROL</span> AI</h1>
+  <p class="tagline">Hand Gesture Laptop Control — wave, pinch, swipe and draw in the air.<br>
+  Your webcam + MediaPipe Hands turn 21 hand landmarks into a controller.</p>
+  <div class="cta-row">
+    <button id="startBtn" class="btn primary">📷 Start Camera</button>
+    <button id="demoBtn" class="btn ghost">▶ Demo Mode (no camera)</button>
+  </div>
+  <p id="status" class="status">Camera is off. Start it, allow permission, and raise your hand.</p>
+</header>
+
+<nav class="tabs" id="modeTabs">
+  <button data-mode="strings" class="tab active">🧵 Elastic Strings</button>
+  <button data-mode="mouse" class="tab">🖱️ Virtual Mouse</button>
+  <button data-mode="slides" class="tab">📊 Presentation</button>
+  <button data-mode="volume" class="tab">🔊 Volume</button>
+  <button data-mode="draw" class="tab">✍️ Air Drawing</button>
+</nav>
+
+<main class="stage-wrap">
+  <div class="stage" id="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+    <div id="demoTag" class="demo-tag hidden">DEMO MODE — synthetic hand, not your camera</div>
+
+    <div id="hud" class="hud">
+      <div class="hud-box"><span class="hud-label">GESTURE</span><span id="hudGesture">—</span></div>
+      <div class="hud-box"><span class="hud-label">HANDS</span><span id="hudHands">0</span></div>
+      <div class="hud-box"><span class="hud-label">FPS</span><span id="hudFps">0</span></div>
+      <div class="hud-box"><span class="hud-label">MODE</span><span id="hudMode">Strings</span></div>
+    </div>
+
+    <div id="cursor" class="cursor hidden"></div>
+    <div id="scrollHint" class="scroll-hint hidden">↕ SCROLL</div>
+
+    <section id="slideDeck" class="slide-deck hidden">
+      <div class="slide-kicker" id="slideKicker">AIRCONTROL AI</div>
+      <h2 id="slideTitle">Swipe to present</h2>
+      <p id="slideBody">Move your open hand left or right in the air to change slides.</p>
+      <div class="slide-foot"><span id="slideCount">1 / 5</span><span>← swipe · swipe →</span></div>
+    </section>
+
+    <div id="volumePanel" class="volume-panel hidden">
+      <div class="volume-icon" id="volumeIcon">🔊</div>
+      <div class="volume-track"><div id="volumeFill" class="volume-fill"></div></div>
+      <div class="volume-value" id="volumeValue">50%</div>
+      <p>Pinch thumb + index: close = quiet, spread = loud</p>
+    </div>
+
+    <div id="drawTools" class="draw-tools hidden">
+      <button class="swatch active" data-color="#00c2ff" style="--c:#00c2ff" aria-label="Blue"></button>
+      <button class="swatch" data-color="#652bff" style="--c:#652bff" aria-label="Violet"></button>
+      <button class="swatch" data-color="#25d366" style="--c:#25d366" aria-label="Green"></button>
+      <button class="swatch" data-color="#ffb800" style="--c:#ffb800" aria-label="Gold"></button>
+      <button id="clearDraw" class="mini-btn">Clear</button>
+      <span class="draw-hint">☝️ draw · ✋ palm erases</span>
+    </div>
+
+    <div id="centerMsg" class="center-msg">Press <b>Start Camera</b> and raise both hands 🧵</div>
+  </div>
+  <p class="mode-help" id="modeHelp"></p>
+</main>
+
+<section class="features">
+  <article><h3>🧵 Elastic Strings</h3><p>Glowing threads stretch between your fingertips — slack, sag and tension colour in real time.</p></article>
+  <article><h3>🖱️ Virtual Mouse</h3><p>Index fingertip is the cursor. Pinch to click, two fingers to scroll.</p></article>
+  <article><h3>📊 Presentation</h3><p>Swipe your hand left or right to move through the built-in slide deck.</p></article>
+  <article><h3>🔊 Volume Pinch</h3><p>Thumb–index distance maps to a 0–100 volume bar.</p></article>
+  <article><h3>✍️ Air Drawing</h3><p>Draw neon trails with your fingertip. Open palm erases.</p></article>
+  <article><h3>✋ Gesture HUD</h3><p>Palm, fist, peace, thumbs-up, pointing and pinch recognised live with FPS.</p></article>
+</section>
+
+<footer>
+  <p>Built by <b>Pakki V.K Nandan</b> · Powered by Google MediaPipe Hands ·
+  Elastic-strings concept inspired by <a href="https://github.com/Harsha238/neural-cradle" target="_blank" rel="noopener">Harsha238/neural-cradle</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
